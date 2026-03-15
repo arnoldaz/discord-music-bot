@@ -1,7 +1,7 @@
 import { BaseCommand } from "./baseCommand";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { Player } from "../player";
-import { CommandInteraction } from "discord.js";
+import { ChatInputCommandInteraction } from "discord.js";
 
 /**
  * Command to leave the voice channel.
@@ -17,7 +17,7 @@ export class LeaveCommand extends BaseCommand {
             .setDescription("Leaves voice channel");
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
         this._player.disconnect();
         await interaction.editReply("Leaving.");

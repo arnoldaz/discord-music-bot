@@ -1,7 +1,7 @@
 import { BaseCommand } from "./baseCommand";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { Player } from "../player";
-import { CommandInteraction, inlineCode } from "discord.js";
+import { ChatInputCommandInteraction, inlineCode } from "discord.js";
 import { convertToTimeString } from "../timeFormat";
 
 export class QueueCommand extends BaseCommand {
@@ -15,7 +15,7 @@ export class QueueCommand extends BaseCommand {
             .setDescription("Shows current queue");
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
 
         const queue = this._player.queue.map((audio, i) => `${i+1}: ${inlineCode(audio.title)} (${convertToTimeString(audio.duration, true)})`);

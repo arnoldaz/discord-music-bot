@@ -1,4 +1,4 @@
-import { CommandInteraction, StageChannel, VoiceChannel, inlineCode, ChannelType } from "discord.js";
+import { ChatInputCommandInteraction, StageChannel, VoiceChannel, inlineCode, ChannelType } from "discord.js";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { BaseCommand } from "./baseCommand";
 import { Player } from "../player";
@@ -22,7 +22,7 @@ export class JoinCommand extends BaseCommand {
         );
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         const channelName = (interaction.options.get(JoinCommand.nameOption)?.value as string)?.toLowerCase();
         const voiceChannel = channelName
             ? await this.getSpecifiedChannel(interaction, channelName)
@@ -36,7 +36,7 @@ export class JoinCommand extends BaseCommand {
         await interaction.editReply(`Connected to voice channel: ${inlineCode(voiceChannel.name)}`);
     }
 
-    private async getSpecifiedChannel(interaction: CommandInteraction, channelName: string): Promise<VoiceChannel | StageChannel | null> {
+    private async getSpecifiedChannel(interaction: ChatInputCommandInteraction, channelName: string): Promise<VoiceChannel | StageChannel | null> {
         const channels = interaction.guild?.channels?.cache;
         if (!channels) {
             await interaction.reply({
@@ -62,7 +62,7 @@ export class JoinCommand extends BaseCommand {
         return voiceChannel;
     }
 
-    private async getUserChannel(interaction: CommandInteraction): Promise<VoiceChannel | StageChannel | null> {
+    private async getUserChannel(interaction: ChatInputCommandInteraction): Promise<VoiceChannel | StageChannel | null> {
         const voiceChannel = this.getVoiceChannel(interaction);
         if (!voiceChannel) {
             await interaction.reply({

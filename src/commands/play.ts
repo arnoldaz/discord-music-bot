@@ -1,5 +1,5 @@
 import { SlashCommandBuilder } from "@discordjs/builders";
-import { CommandInteraction, inlineCode, EmbedBuilder, MessageFlags } from "discord.js";
+import { ChatInputCommandInteraction, inlineCode, EmbedBuilder, MessageFlags } from "discord.js";
 import { BaseCommand } from "./baseCommand";
 import { Player } from "../player";
 import { AudioFilter } from "../transcoder";
@@ -49,7 +49,7 @@ export class PlayCommand extends BaseCommand {
             .setDescription("Makes the bot reply with the song data invisible to other users"));
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         if (!await this.joinVoiceChannel(interaction))
             return;
 

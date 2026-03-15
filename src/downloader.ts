@@ -29,6 +29,7 @@ function createYoutubeReadableStream(videoUrl: string): Readable {
     const youtubeDlPath = getBinaryPath("yt-dlp.exe");
     const youtubeDlProcess = spawn(youtubeDlPath, [
         videoUrl,
+        "--js-runtimes", "node",
         "--format", "bestaudio",
         "--cookies", getBinaryPath("cookies.txt"),
         "-o", "-", // Output to stdout

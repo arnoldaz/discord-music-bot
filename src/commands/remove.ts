@@ -1,7 +1,7 @@
 import { BaseCommand } from "./baseCommand";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { Player } from "../player";
-import { CommandInteraction, inlineCode } from "discord.js";
+import { ChatInputCommandInteraction, inlineCode } from "discord.js";
 
 /**
  * Command to remove specific song from the queue.
@@ -23,7 +23,7 @@ export class RemoveCommand extends BaseCommand {
         );
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
         const id = interaction.options.get(RemoveCommand.idOption, true).value as number;
 

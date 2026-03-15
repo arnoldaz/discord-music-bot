@@ -1,4 +1,4 @@
-import { Client, Collection, Events, GatewayIntentBits, Interaction } from "discord.js";
+import { ChatInputCommandInteraction, Client, Collection, Events, GatewayIntentBits, Interaction } from "discord.js";
 import { BaseCommand } from "./commands/baseCommand";
 import { log, LogLevel } from "./logger";
 import { ShutdownCommand } from "./commands/shutdown";
@@ -29,8 +29,8 @@ export class DiscordClient {
         });
 
         this._client.on(Events.InteractionCreate, async (interaction: Interaction) => {
-            if (!interaction.isCommand()) {
-                log("Interaction is not a command", LogLevel.Error);
+            if (!interaction.isCommand() || !interaction.isChatInputCommand()) {
+                log("Interaction is not a correct command", LogLevel.Error);
                 return;
             }
 

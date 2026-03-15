@@ -1,4 +1,4 @@
-import { CommandInteraction } from "discord.js";
+import { ChatInputCommandInteraction } from "discord.js";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { BaseCommand } from "./baseCommand";
 import { Player } from "../player";
@@ -17,7 +17,7 @@ export class ClearCommand extends BaseCommand {
             .setDescription("Clears current queue");
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
         this._player.clearQueue();
         await interaction.editReply("Queue cleared.");

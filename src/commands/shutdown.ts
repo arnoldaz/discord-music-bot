@@ -1,4 +1,4 @@
-import { CommandInteraction } from "discord.js";
+import { ChatInputCommandInteraction } from "discord.js";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { BaseCommand } from "./baseCommand";
 import { Player } from "../player";
@@ -18,7 +18,7 @@ export class ShutdownCommand extends BaseCommand {
             .setDescription("Clears everything and shutdowns bot");
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
         this._player.clearQueue();
         this._player.skip();

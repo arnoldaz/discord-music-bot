@@ -1,4 +1,4 @@
-import { CommandInteraction, GuildMember, StageChannel, VoiceChannel } from "discord.js";
+import { ChatInputCommandInteraction, GuildMember, StageChannel, VoiceChannel } from "discord.js";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { Player } from "../player";
 
@@ -12,7 +12,7 @@ export abstract class BaseCommand {
      * Executes the command.
      * @param interaction Command interaction.
      */
-    public abstract execute(interaction: CommandInteraction): Promise<void>;
+    public abstract execute(interaction: ChatInputCommandInteraction): Promise<void>;
 
     /**
      * Base empty constructor.
@@ -25,7 +25,7 @@ export abstract class BaseCommand {
      * @param interaction Command interaction.
      * @returns Voice channel if user currently is in voice channel, null otherwise.
      */
-    protected getVoiceChannel(interaction: CommandInteraction): VoiceChannel | StageChannel | null {
+    protected getVoiceChannel(interaction: ChatInputCommandInteraction): VoiceChannel | StageChannel | null {
         return (interaction.member as GuildMember)?.voice.channel;
     }
 
@@ -34,7 +34,7 @@ export abstract class BaseCommand {
      * @param interaction Command interaction.
      * @returns True if player has successfully joined or are already in channel, false otherwise.
      */
-    protected async joinVoiceChannel(interaction: CommandInteraction): Promise<boolean> {
+    protected async joinVoiceChannel(interaction: ChatInputCommandInteraction): Promise<boolean> {
         if (this._player.isConnected)
             return true;
 

@@ -1,5 +1,5 @@
 import { SlashCommandBuilder } from "@discordjs/builders";
-import { CommandInteraction, inlineCode } from "discord.js";
+import { ChatInputCommandInteraction, inlineCode } from "discord.js";
 import { BaseCommand } from "./baseCommand";
 import { Player } from "../player";
 import { convertToSeconds } from "../timeFormat";
@@ -23,7 +23,7 @@ export class SeekCommand extends BaseCommand {
         );
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
         const time = interaction.options.get("time", true).value as string;
         const seconds = convertToSeconds(time);

@@ -1,7 +1,7 @@
 import { BaseCommand } from "./baseCommand";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { AudioType, Player } from "../player";
-import { CommandInteraction, EmbedBuilder, inlineCode } from "discord.js";
+import { ChatInputCommandInteraction, EmbedBuilder, inlineCode } from "discord.js";
 import { convertToTimeString } from "../timeFormat";
 import { AudioFilter } from "../transcoder";
 
@@ -19,7 +19,7 @@ export class NowPlayingCommand extends BaseCommand {
             .setDescription("Displays currently playing song");
     }
 
-    public async execute(interaction: CommandInteraction): Promise<void> {
+    public async execute(interaction: ChatInputCommandInteraction): Promise<void> {
         await interaction.deferReply();
 
         const data = this._player.currentlyPlaying;
